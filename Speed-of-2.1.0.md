@@ -67,6 +67,8 @@ The median time of the lookup tables of 2.1.0 over that of its JDK way ("~": the
 
 Below 64 bytes (128 on Java 8) the JDK way calculates CRC-32 with the lookup tables as well. For CRC-32C the JDK way adds 0.5–3 ns per call to the class itself up to 1 KB and nothing from 4 KB on. For CRC-32 the two differ more, in both directions, although both call the same `CRC32.update`: on JDK 21 the JDK way was 1.4–2.4 times as fast as the class itself from 64 bytes to 1 KB in every round, and on JDK 8 and 25 the rounds of both split into a fast and a slow group (the wide bands of the chart). The address of the data decides.
 
+Which way to choose for an application: [Lookup tables or the JDK](Lookup-tables-or-the-JDK).
+
 ## CRC32 and the address of the data
 
 The speed of `java.util.zip.CRC32` depends on the address of the data in memory. A benchmark calculates `CRC32` of 64 bytes, 256 bytes and 1 KB at the offsets 0, 4, 8 and 12 of an array, every parameter set in a JVM of its own, and its setup prints the address of the data modulo 16. Only the address modulo 16 decides, whatever offset gives it:
