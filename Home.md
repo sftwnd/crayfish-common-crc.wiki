@@ -1,1 +1,1 @@
-Crayfish Common CRC wiki!
+# Crayfish Common CRC
